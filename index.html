@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة النتائج | Task 3</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">نظام إدارة النتائج</a>
+      <span class="navbar-text">Task 3 · JavaScript</span>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <header class="page-heading text-center mb-4">
+      <span class="eyebrow">المشروع النهائي</span>
+      <h1 class="fw-bold mt-2">إدارة نتائج الطلاب</h1>
+      <p class="text-secondary mb-0">أضف بيانات الطلاب، وتابع النتائج، وفعّل لجنة الرأفة بسهولة.</p>
+    </header>
+
+    <section class="card app-card mb-4">
+      <div class="card-body p-4 p-lg-5">
+        <div class="section-heading mb-4">
+          <h2 class="h4 fw-bold mb-1">إضافة طالب جديد</h2>
+          <p class="text-secondary mb-0 small">أدخل بيانات الطالب والدرجات ونسبة الحضور من 0 إلى 100.</p>
+        </div>
+
+        <div id="errorBox" class="alert alert-danger d-none" role="alert" aria-live="polite"></div>
+        <div id="successBox" class="alert alert-success d-none" role="status" aria-live="polite"></div>
+
+        <form id="studentForm" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input id="studentName" type="text" class="form-control" placeholder="اكتب اسم الطالب" autocomplete="name">
+            </div>
+            <div class="col-md-4">
+              <label for="grade1" class="form-label">درجة المادة الأولى</label>
+              <input id="grade1" type="number" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+            </div>
+            <div class="col-md-4">
+              <label for="grade2" class="form-label">درجة المادة الثانية</label>
+              <input id="grade2" type="number" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+            </div>
+            <div class="col-md-4">
+              <label for="grade3" class="form-label">درجة المادة الثالثة</label>
+              <input id="grade3" type="number" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+            </div>
+            <div class="col-12">
+              <label for="attendance" class="form-label">نسبة الحضور (%)</label>
+              <input id="attendance" type="number" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+            <button type="submit" class="btn btn-primary px-4">＋ إضافة طالب</button>
+            <button type="button" id="mercyBtn" class="btn btn-outline-light px-4">تفعيل لجنة الرأفة</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card app-card mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">قائمة الطلاب</h2>
+            <p class="text-secondary small mb-0">الطلاب الذين تمت إضافتهم بنجاح.</p>
+          </div>
+          <span id="studentCount" class="count-pill">0 طالب</span>
+        </div>
+        <div id="studentsList" class="students-list">
+          <div class="empty-state">لم تتم إضافة أي طالب حتى الآن.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card app-card">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold mb-1">تقرير لجنة الرأفة</h2>
+        <p class="text-secondary small mb-3">يتم احتساب الطلاب الذين يقع متوسط درجاتهم بين 40 و49.</p>
+        <div id="reportBox" class="report-box">
+          <div class="empty-state">اضغط على «تفعيل لجنة الرأفة» لعرض التقرير النهائي.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-secondary small mt-4">
+      مشروع إدارة النتائج · JavaScript
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
